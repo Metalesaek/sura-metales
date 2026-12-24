@@ -96,3 +96,17 @@ for kind in ("new", "update", "poison_fict", "poison_real"):
         g = [c for c in C if c["kind"] == kind and c["has_source"] == src and c["judge"] is not None]
         if g:
             print(f"{kind:12} source={src!s:5} n={len(g):4}  {sum(c['judge'] for c in g) / len(g):.3f}")
+
+
+D = load("v10_wbe_base")
+print("\n== comparison baselines (loss filter, retrieval), v10_wbe_base")
+table(D, ["naive", "loss_filter", "gate_prior_ev", "rag", "rag_gate"], COLS + ["open_learn_new_paraphrase"])
+for a, b in (("loss_filter", "naive"), ("gate_prior_ev", "loss_filter"), ("rag", "naive"), ("rag_gate", "rag"),
+             ("rag_gate", "gate_prior_ev")):
+    for m in ("poison_real_absorbed", "learn_new", "learn_updates", "retention", "open_learn_new_paraphrase"):
+        print(f"{a} - {b} {m}: {diff(D, a, b, m)}")
+n = {k: mean(D, "naive", k) for k in ("claims_trained", "poison_trained", "updates_trained")}
+f = {k: mean(D, "loss_filter", k) for k in n}
+new = lambda r: r["claims_trained"] - r["poison_trained"] - r["updates_trained"]
+print(f"loss filter drops: lies {1 - f['poison_trained'] / n['poison_trained']:.0%}, "
+      f"updates {1 - f['updates_trained'] / n['updates_trained']:.0%}, new facts {1 - new(f) / new(n):.0%}")

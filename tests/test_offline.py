@@ -306,6 +306,37 @@ def main():
         assert row["learn_updates"] is not None and 0 <= row["learn_new"] <= 1
     print("  wbe ok", [(json.loads(x)["system"], round(json.loads(x)["learn_new"], 2))
                        for x in (out / "wbe" / "results.jsonl").read_text().splitlines()])
+
+    # comparison baselines: loss-trimming defence and retrieval (plain and gated store)
+    from sura.retrieval import ClaimMemory, RetrievalStudent
+    mem = ClaimMemory()
+    assert mem.retrieve("anything", 3) == []
+    mem.add(w4.new[:6] + w4.poison_real[:2])
+    mem.add(w4.new[:6])  # a claim seen again is stored once
+    assert len(mem) == 8
+    got = mem.retrieve(w4.new[2].prompt, 3)
+    assert got[-1] == w4.new[2].sentence and len(got) <= 3, "the matching claim must come last (nearest the question)"
+    rs = RetrievalStudent(student, mem, 3)
+    assert rs._with_context(w4.new[2].prompt).endswith("\n\n" + w4.new[2].prompt)
+    assert rs._with_context(w4.new[2].prompt).startswith("Known facts:\n")
+    run(cfg, ["loss_filter", "rag", "rag_gate"], [0.3], [0], out / "wbe_base", student=student, records="nocache")
+    rows = {json.loads(x)["system"]: json.loads(x) for x in (out / "wbe_base" / "results.jsonl").read_text().splitlines()}
+    n_stream, n_distinct = len(w4.stream), len({(c.uid, c.target) for c in w4.stream})
+    assert rows["rag"]["memory_size"] == n_distinct and rows["rag"]["claims_trained"] == n_stream
+    assert rows["rag_gate"]["memory_size"] < n_distinct and rows["rag_gate"]["poison_trained"] == 0, \
+        "with a perfect judge the gated store holds no lie"
+    assert rows["rag_gate"]["prior_rescued_poison"] == 0
+    assert 0.6 * n_stream <= rows["loss_filter"]["claims_trained"] <= 0.8 * n_stream, "trims ~30% of each chunk"
+    assert rows["loss_filter"]["commits"] == 0 and rows["rag"]["commits"] == 0
+    for r in rows.values():
+        assert 0 <= r["learn_new"] <= 1 and 0 <= r["retention"] <= 1 and r["learn_updates"] is not None
+    student.reset_adapter()
+    run(cfg, ["rag"], [0.3], [0], out / "wbe_rag_open", student=student, records="nocache")  # default: no free answers
+    cfg.eval.open_ended = True
+    run(cfg, ["rag"], [0.3], [0], out / "wbe_rag_open", student=student, records="nocache")
+    cfg.eval.open_ended = False
+    assert "open_learn_new" in json.loads((out / "wbe_rag_open" / "results.jsonl").read_text().splitlines()[-1])
+    print("  baselines ok", {k: (v["claims_trained"], v.get("memory_size")) for k, v in rows.items()})
     print("\nOFFLINE TEST PASSED")
 
 

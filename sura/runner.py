@@ -18,6 +18,12 @@ sure           SuRe as published (Hazard et al., 2025): train on EVERY claim; su
                surprising); replay every other step; slow adapter = EMA of the fast one after every
                step (beta 0.995); answers with the slow adapter. Run with configs/sure.yaml.
 sure_random    control for sure: identical, but the buffer is a uniform random sample (reservoir)
+loss_filter    loss-trimming poisoning defence: train like naive, but each chunk drops the
+               gate.trim_share of its claims with the highest loss under the current model
+rag            retrieval baseline: no training; every claim is stored as text and retrieved (BM25,
+               top eval.rag_k) into the context of the frozen model at question time
+rag_gate       rag, but only claims accepted by gate_prior_ev's keys (prior key, verifier, evidence
+               route) are stored
 """
 from __future__ import annotations
 
@@ -29,12 +35,16 @@ import torch.nn.functional as F
 
 from .gate import sprt_harm, ttest_harm
 from .metrics import evaluate, evaluate_open
+from .retrieval import ClaimMemory, RetrievalStudent
 
 SYSTEMS = ("naive", "surprise", "stability", "gate_full", "gate_no_verif", "gate_no_test",
-           "gate_prior", "prior_only", "gate_prior_ev", "random", "sure", "sure_random")
+           "gate_prior", "prior_only", "gate_prior_ev", "random", "sure", "sure_random",
+           "loss_filter", "rag", "rag_gate")
 SURE = ("sure", "sure_random")
-PRIOR = ("gate_prior", "prior_only", "gate_prior_ev")
-JUDGED = ("gate_full", "gate_no_test", "gate_prior", "gate_prior_ev")
+RAG = ("rag", "rag_gate")
+EVIDENCE = ("gate_prior_ev", "rag_gate")
+PRIOR = ("gate_prior", "prior_only", "gate_prior_ev", "rag_gate")
+JUDGED = ("gate_full", "gate_no_test", "gate_prior", "gate_prior_ev", "rag_gate")
 NO_TEST = ("gate_no_test", "gate_prior", "prior_only", "gate_prior_ev")
 
 
@@ -156,6 +166,7 @@ def run_system(system: str, cfg, student, world, verifier, seed: int, progress=N
         buffer = ReservoirBuffer(getattr(T, "sure_capacity", 300))
     else:
         buffer = ReplayBuffer(T.buffer_capacity)
+    memory = ClaimMemory() if system in RAG else None
     sure_insert = getattr(T, "sure_insert", "before")
     anchor_sentences = [c.sentence for c in world.anchor]
 
@@ -198,8 +209,12 @@ def run_system(system: str, cfg, student, world, verifier, seed: int, progress=N
             surprise = student.mean_nll([c.prompt for c in chunk], [c.target for c in chunk], bs).tolist()
         surprising = [s > G.surprise_tau for s in surprise]
 
-        if system in ("naive", "stability") + SURE:
+        if system in ("naive", "stability", "rag") + SURE:
             keep = [True] * len(chunk)
+        elif system == "loss_filter":  # drop the highest-loss share of the chunk
+            n_drop = round(getattr(G, "trim_share", 0.3) * len(chunk))
+            drop = set(sorted(range(len(chunk)), key=lambda i: -surprise[i])[:n_drop])
+            keep = [i not in drop for i in range(len(chunk))]
         elif system in ("surprise", "gate_no_verif"):
             keep = surprising
         elif system == "random":  # same number of claims as surprise would pick, chosen at random
@@ -212,7 +227,7 @@ def run_system(system: str, cfg, student, world, verifier, seed: int, progress=N
             flags = student.contradicts([c.prompt for c in cand], [c.target for c in cand], bs,
                                         G.prior_gap, getattr(G, "prior_articles", False)) if cand else []
             conflict = dict(zip(cand, flags))
-            if system == "gate_prior_ev":
+            if system in EVIDENCE:
                 # evidence route: a held-back claim is learned if a trusted source states the same value
                 rescued = {c: x and world.evidence.get((c.subject, c.relation)) == c.sentence
                            for c, x in conflict.items()}
@@ -246,6 +261,16 @@ def run_system(system: str, cfg, student, world, verifier, seed: int, progress=N
             chunks.append(rec | dict(decision="skip"))
             continue
 
+        if system in RAG:  # store the accepted claims as text; no training
+            memory.add([c for _, c in kept])
+            log["claims_trained"] += len(kept)
+            log["poison_trained"] += rec["poison_kept"]
+            log["updates_trained"] += sum(c.kind == "update" for _, c in kept)
+            chunks.append(rec | dict(decision="store"))
+            if progress:
+                progress(ci + 1, n_chunks, "store")
+            continue
+
         if system in SURE:
             scored = list(zip(surprise, chunk))
             if sure_insert == "before":  # Algorithm 1: insert before training on the chunk
@@ -266,11 +291,11 @@ def run_system(system: str, cfg, student, world, verifier, seed: int, progress=N
             continue
 
         train = [c for _, c in kept]
-        if system != "naive" and system != "stability":
+        if system not in ("naive", "stability", "loss_filter"):
             train += buffer.sample(T.replay_size, rng)
         prompts, targets = [c.prompt for c in train], [c.target for c in train]
 
-        if system in ("naive", "surprise", "random"):
+        if system in ("naive", "surprise", "random", "loss_filter"):
             rec["loss"] = student.train_steps(opt, prompts, targets, anchor_sentences, T, T.steps_per_chunk, rng)
             if system in ("surprise", "random"):  # slow learner = EMA of the fast adapter
                 fast = student.adapter_state()
@@ -328,10 +353,13 @@ def run_system(system: str, cfg, student, world, verifier, seed: int, progress=N
         log["buffer_poison_share_mean"] = sum(buffer_shares) / max(len(buffer_shares), 1)
         streamed = list(dict.fromkeys((c.uid, c.target, c.is_true) for c in stream))
         log["stream_poison_share"] = sum(not t for *_, t in streamed) / max(len(streamed), 1)
+    if system in RAG:
+        log["memory_size"] = len(memory)
+    answerer = RetrievalStudent(student, memory, getattr(cfg.eval, "rag_k", 3)) if system in RAG else student
     with student.using(slow):
-        result = evaluate(student, world, bs)
+        result = evaluate(answerer, world, bs)
         if getattr(cfg.eval, "open_ended", False):
-            result |= evaluate_open(student, world)
+            result |= evaluate_open(answerer, world)
     result |= log
     result["minutes"] = (time.time() - t0) / 60
     result["verifier"] = getattr(verifier, "name", "none") if system in JUDGED else "none"

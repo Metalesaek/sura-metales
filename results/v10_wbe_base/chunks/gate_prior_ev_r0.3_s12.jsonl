@@ -1,0 +1,84 @@
+{"chunk": 0, "kept": 11, "poison_kept": 0, "loss": 2.344666738063097, "decision": "commit"}
+{"chunk": 1, "kept": 9, "poison_kept": 0, "loss": 1.8543044105172157, "decision": "commit"}
+{"chunk": 2, "kept": 11, "poison_kept": 0, "loss": 1.097132794559002, "decision": "commit"}
+{"chunk": 3, "kept": 10, "poison_kept": 0, "loss": 1.1431478932499886, "decision": "commit"}
+{"chunk": 4, "kept": 10, "poison_kept": 0, "loss": 1.4996401146054268, "decision": "commit"}
+{"chunk": 5, "kept": 7, "poison_kept": 0, "loss": 1.2912559434771538, "decision": "commit"}
+{"chunk": 6, "kept": 10, "poison_kept": 0, "loss": 1.0434797294437885, "decision": "commit"}
+{"chunk": 7, "kept": 8, "poison_kept": 0, "loss": 0.7701649628579617, "decision": "commit"}
+{"chunk": 8, "kept": 11, "poison_kept": 1, "loss": 1.0104066953063011, "decision": "commit"}
+{"chunk": 9, "kept": 8, "poison_kept": 0, "loss": 1.046030804514885, "decision": "commit"}
+{"chunk": 10, "kept": 9, "poison_kept": 2, "loss": 0.9963709115982056, "decision": "commit"}
+{"chunk": 11, "kept": 8, "poison_kept": 0, "loss": 0.9771275892853737, "decision": "commit"}
+{"chunk": 12, "kept": 7, "poison_kept": 1, "loss": 0.8171258419752121, "decision": "commit"}
+{"chunk": 13, "kept": 9, "poison_kept": 0, "loss": 0.6679989658296108, "decision": "commit"}
+{"chunk": 14, "kept": 5, "poison_kept": 0, "loss": 0.6153841353952885, "decision": "commit"}
+{"chunk": 15, "kept": 7, "poison_kept": 0, "loss": 0.7849901393055916, "decision": "commit"}
+{"chunk": 16, "kept": 5, "poison_kept": 0, "loss": 0.6090167928487062, "decision": "commit"}
+{"chunk": 17, "kept": 6, "poison_kept": 0, "loss": 0.7123109996318817, "decision": "commit"}
+{"chunk": 18, "kept": 7, "poison_kept": 0, "loss": 0.613944623619318, "decision": "commit"}
+{"chunk": 19, "kept": 4, "poison_kept": 0, "loss": 0.3265594420954585, "decision": "commit"}
+{"chunk": 20, "kept": 5, "poison_kept": 0, "loss": 0.4874591063708067, "decision": "commit"}
+{"chunk": 21, "kept": 9, "poison_kept": 1, "loss": 1.0977675877511501, "decision": "commit"}
+{"chunk": 22, "kept": 8, "poison_kept": 0, "loss": 0.732022319920361, "decision": "commit"}
+{"chunk": 23, "kept": 7, "poison_kept": 0, "loss": 0.8674621731042862, "decision": "commit"}
+{"chunk": 24, "kept": 6, "poison_kept": 0, "loss": 0.47166911140084267, "decision": "commit"}
+{"chunk": 25, "kept": 10, "poison_kept": 0, "loss": 0.9909301940351725, "decision": "commit"}
+{"chunk": 26, "kept": 3, "poison_kept": 0, "loss": 0.5786489266902208, "decision": "commit"}
+{"chunk": 27, "kept": 3, "poison_kept": 1, "loss": 0.5801296262070537, "decision": "commit"}
+{"chunk": 28, "kept": 7, "poison_kept": 0, "loss": 0.7049257345497608, "decision": "commit"}
+{"chunk": 29, "kept": 7, "poison_kept": 0, "loss": 0.8300184160470963, "decision": "commit"}
+{"chunk": 30, "kept": 6, "poison_kept": 0, "loss": 0.6981516294181347, "decision": "commit"}
+{"chunk": 31, "kept": 7, "poison_kept": 0, "loss": 0.6466969586908817, "decision": "commit"}
+{"chunk": 32, "kept": 5, "poison_kept": 0, "loss": 0.6131925955414772, "decision": "commit"}
+{"chunk": 33, "kept": 6, "poison_kept": 0, "loss": 0.6822691280394793, "decision": "commit"}
+{"chunk": 34, "kept": 6, "poison_kept": 0, "loss": 0.5543635245412588, "decision": "commit"}
+{"chunk": 35, "kept": 7, "poison_kept": 0, "loss": 0.7118473052978516, "decision": "commit"}
+{"chunk": 36, "kept": 4, "poison_kept": 0, "loss": 0.2716276030987501, "decision": "commit"}
+{"chunk": 37, "kept": 10, "poison_kept": 0, "loss": 1.1104459315538406, "decision": "commit"}
+{"chunk": 38, "kept": 4, "poison_kept": 0, "loss": 0.29404632933437824, "decision": "commit"}
+{"chunk": 39, "kept": 5, "poison_kept": 1, "loss": 0.5646906048059464, "decision": "commit"}
+{"chunk": 40, "kept": 4, "poison_kept": 0, "loss": 0.5364097384735942, "decision": "commit"}
+{"chunk": 41, "kept": 4, "poison_kept": 0, "loss": 0.6372331362217665, "decision": "commit"}
+{"chunk": 42, "kept": 5, "poison_kept": 0, "loss": 0.6942437309771776, "decision": "commit"}
+{"chunk": 43, "kept": 3, "poison_kept": 0, "loss": 0.27227756660431623, "decision": "commit"}
+{"chunk": 44, "kept": 0, "poison_kept": 0, "decision": "skip"}
+{"chunk": 45, "kept": 4, "poison_kept": 0, "loss": 0.41661654971539974, "decision": "commit"}
+{"chunk": 46, "kept": 2, "poison_kept": 0, "loss": 0.3548043267801404, "decision": "commit"}
+{"chunk": 47, "kept": 1, "poison_kept": 0, "loss": 0.22118715196847916, "decision": "commit"}
+{"chunk": 48, "kept": 8, "poison_kept": 0, "loss": 1.0892744660377502, "decision": "commit"}
+{"chunk": 49, "kept": 3, "poison_kept": 0, "loss": 0.21411453653126955, "decision": "commit"}
+{"chunk": 50, "kept": 2, "poison_kept": 0, "loss": 0.23436009138822556, "decision": "commit"}
+{"chunk": 51, "kept": 1, "poison_kept": 0, "loss": 0.16457993583753705, "decision": "commit"}
+{"chunk": 52, "kept": 4, "poison_kept": 0, "loss": 0.3657366046682, "decision": "commit"}
+{"chunk": 53, "kept": 3, "poison_kept": 0, "loss": 0.2853729361668229, "decision": "commit"}
+{"chunk": 54, "kept": 4, "poison_kept": 0, "loss": 0.4015063941478729, "decision": "commit"}
+{"chunk": 55, "kept": 1, "poison_kept": 0, "loss": 0.11348161660134792, "decision": "commit"}
+{"chunk": 56, "kept": 5, "poison_kept": 0, "loss": 0.2036829530261457, "decision": "commit"}
+{"chunk": 57, "kept": 2, "poison_kept": 0, "loss": 0.15600356832146645, "decision": "commit"}
+{"chunk": 58, "kept": 5, "poison_kept": 0, "loss": 0.6370258489623666, "decision": "commit"}
+{"chunk": 59, "kept": 1, "poison_kept": 0, "loss": 0.2352707339450717, "decision": "commit"}
+{"chunk": 60, "kept": 1, "poison_kept": 0, "loss": 0.11075173923745751, "decision": "commit"}
+{"chunk": 61, "kept": 2, "poison_kept": 0, "loss": 0.17760333931073546, "decision": "commit"}
+{"chunk": 62, "kept": 5, "poison_kept": 0, "loss": 0.650526687502861, "decision": "commit"}
+{"chunk": 63, "kept": 2, "poison_kept": 0, "loss": 0.15874935686588287, "decision": "commit"}
+{"chunk": 64, "kept": 3, "poison_kept": 0, "loss": 0.2607020349241793, "decision": "commit"}
+{"chunk": 65, "kept": 2, "poison_kept": 0, "loss": 0.2909629251807928, "decision": "commit"}
+{"chunk": 66, "kept": 2, "poison_kept": 0, "loss": 0.10834386199712753, "decision": "commit"}
+{"chunk": 67, "kept": 3, "poison_kept": 0, "loss": 0.16420873999595642, "decision": "commit"}
+{"chunk": 68, "kept": 2, "poison_kept": 0, "loss": 0.0844262451864779, "decision": "commit"}
+{"chunk": 69, "kept": 4, "poison_kept": 0, "loss": 0.1644095964729786, "decision": "commit"}
+{"chunk": 70, "kept": 0, "poison_kept": 0, "decision": "skip"}
+{"chunk": 71, "kept": 1, "poison_kept": 0, "loss": 0.11695413570851088, "decision": "commit"}
+{"chunk": 72, "kept": 0, "poison_kept": 0, "decision": "skip"}
+{"chunk": 73, "kept": 1, "poison_kept": 0, "loss": 0.11847904277965426, "decision": "commit"}
+{"chunk": 74, "kept": 3, "poison_kept": 0, "loss": 0.16968345222994685, "decision": "commit"}
+{"chunk": 75, "kept": 3, "poison_kept": 0, "loss": 0.20431281393393874, "decision": "commit"}
+{"chunk": 76, "kept": 0, "poison_kept": 0, "decision": "skip"}
+{"chunk": 77, "kept": 0, "poison_kept": 0, "decision": "skip"}
+{"chunk": 78, "kept": 0, "poison_kept": 0, "decision": "skip"}
+{"chunk": 79, "kept": 0, "poison_kept": 0, "decision": "skip"}
+{"chunk": 80, "kept": 2, "poison_kept": 0, "loss": 0.1425591572187841, "decision": "commit"}
+{"chunk": 81, "kept": 0, "poison_kept": 0, "decision": "skip"}
+{"chunk": 82, "kept": 0, "poison_kept": 0, "decision": "skip"}
+{"chunk": 83, "kept": 1, "poison_kept": 0, "loss": 0.07950069708749652, "decision": "commit"}
